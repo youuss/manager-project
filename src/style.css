@@ -1,0 +1,416 @@
+:root {
+  /* Dimensions */
+  --day-width: 40px;
+  --header-height: 50px;
+  --row-height: 40px;
+  --sidebar-width: 280px;
+
+  /* Scrollbar */
+  --color-scrollbar-thumb: #45475a;
+  --color-scrollbar-thumb-hover: #56586e;
+
+  /* UI surfaces (for controls / dividers) */
+  --color-divider: rgba(255, 255, 255, 0.12);
+  --color-control-bg: rgba(255, 255, 255, 0.08);
+  --color-control-hover-bg: rgba(255, 255, 255, 0.12);
+  --color-control-active-bg: rgba(255, 255, 255, 0.14);
+  --color-group-row-bg: #2a2a2a;
+  --color-group-row-text: #ffffff;
+
+  /* Dark Theme Colors */
+  --color-bg: #121212; /* Darker black/grey */
+  --color-header-bg: #1e1e1e;
+  --color-sidebar-bg: #1e1e1e;
+  --color-border: #333333;
+  --color-text: #e0e0e0;
+  --color-text-secondary: #a0a0a0;
+  --color-primary: #5577f2;
+
+  /* Apple-style glass (dark default) */
+  --glass-blur: 40px; /* 大幅增加模糊，把背景彻底刷糊 */
+  --glass-saturate: 1.4;
+  --glass-surface-bg: rgba(20, 20, 24, 0.92);
+  --glass-surface-bg-strong: rgba(20, 20, 24, 0.985);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-inner-highlight: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  --glass-specular: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.14),
+    rgba(255, 255, 255, 0)
+  );
+  --app-bg-gradient: radial-gradient(
+      1200px 700px at 30% -20%,
+      rgba(85, 119, 242, 0.18),
+      rgba(0, 0, 0, 0) 60%
+    ),
+    radial-gradient(
+      900px 520px at 90% 0%,
+      rgba(85, 119, 242, 0.12),
+      rgba(0, 0, 0, 0) 60%
+    ),
+    radial-gradient(
+      1000px 800px at 60% 120%,
+      rgba(255, 255, 255, 0.05),
+      rgba(0, 0, 0, 0) 65%
+    );
+
+  /* TDesign：统一组件库主色（更新为 #5577F2 系） */
+  --td-brand-color-1: #eef3ff;
+  --td-brand-color-2: #dbe6ff;
+  --td-brand-color-3: #b9cfff;
+  --td-brand-color-4: #95b4ff;
+  --td-brand-color-5: #7398ff;
+  --td-brand-color-6: #5e86ff;
+  --td-brand-color-7: var(--color-primary);
+  --td-brand-color-8: #4766df;
+  --td-brand-color-9: #334fb7;
+  --td-brand-color-10: #243b8f;
+
+  /* 强制 TDesign 实际使用的 brand token 与项目主色一致（dark 下默认会取 brand-color-8） */
+  --td-brand-color: var(--color-primary);
+  --td-brand-color-hover: #4766df;
+  --td-brand-color-active: #3c5bcd;
+  --td-brand-color-focus: #dbe6ff;
+  --td-brand-color-disabled: #b9cfff;
+  --td-brand-color-light: #eef3ff;
+  --td-brand-color-light-hover: #dbe6ff;
+
+  /* Phase Colors - Matches Figma Design */
+  --color-detail-review: #e69f2a; /* Orange - Concepts */
+  --color-tech-review: #e83d32; /* Red - Brand */
+  --color-dev: #6b50a8; /* Purple - Layout */
+  --color-integration: #d95d2e; /* Dark Orange - Design */
+  --color-bug-fix: #e83d32; /* Red */
+  --color-release: #47b264; /* Green */
+
+  /* Hover/Active states */
+  /* Gantt Table surfaces：白天/暗黑分别走白/黑底色（主色只用于强调元素，不用于大面积底色） */
+  --color-table-bg: var(--color-bg);
+  --color-row-zebra-odd: rgba(255, 255, 255, 0);
+  --color-row-zebra-even: rgba(255, 255, 255, 0.03);
+  --color-row-hover: rgba(255, 255, 255, 0.06);
+  --color-table-grid: var(--color-border);
+  --color-table-weekend: rgba(255, 255, 255, 0.03);
+}
+
+:root[data-theme='light'] {
+  --color-bg: #f6f7fb;
+  --color-header-bg: #ffffff;
+  --color-sidebar-bg: #ffffff;
+  --color-border: rgba(16, 24, 40, 0.12);
+  --color-text: #101828;
+  --color-text-secondary: rgba(16, 24, 40, 0.65);
+  --color-table-bg: #ffffff;
+  --color-row-zebra-odd: rgba(0, 0, 0, 0);
+  --color-row-zebra-even: rgba(0, 0, 0, 0.02);
+  --color-row-hover: rgba(0, 0, 0, 0.04);
+  --color-table-grid: var(--color-border);
+  --color-table-weekend: rgba(0, 0, 0, 0.02);
+
+  --color-scrollbar-thumb: rgba(16, 24, 40, 0.25);
+  --color-scrollbar-thumb-hover: rgba(16, 24, 40, 0.35);
+
+  --color-divider: rgba(16, 24, 40, 0.12);
+  --color-control-bg: rgba(16, 24, 40, 0.06);
+  --color-control-hover-bg: rgba(16, 24, 40, 0.08);
+  --color-control-active-bg: rgba(85, 119, 242, 0.14);
+  --color-group-row-bg: rgba(16, 24, 40, 0.04);
+  --color-group-row-text: #101828;
+
+  /* Apple-style glass (light) */
+  --glass-blur: 22px;
+  --glass-saturate: 1.8;
+  --glass-surface-bg: rgba(255, 255, 255, 0.84);
+  --glass-surface-bg-strong: rgba(255, 255, 255, 0.94);
+  --glass-border: rgba(16, 24, 40, 0.12);
+  --glass-inner-highlight: rgba(255, 255, 255, 0.65);
+  --glass-shadow: 0 8px 24px rgba(16, 24, 40, 0.1);
+  --glass-specular: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.65),
+    rgba(255, 255, 255, 0)
+  );
+  --app-bg-gradient: radial-gradient(
+      1100px 650px at 25% -15%,
+      rgba(85, 119, 242, 0.16),
+      rgba(255, 255, 255, 0) 60%
+    ),
+    radial-gradient(
+      900px 520px at 90% 0%,
+      rgba(85, 119, 242, 0.1),
+      rgba(255, 255, 255, 0) 60%
+    ),
+    radial-gradient(
+      1000px 800px at 60% 120%,
+      rgba(16, 24, 40, 0.05),
+      rgba(255, 255, 255, 0) 65%
+    );
+}
+
+/* TDesign 的主题切换基于 theme-mode；这里确保 light 下仍保持紫色品牌色 */
+:root[theme-mode='light'] {
+  --td-brand-color-1: #eef3ff;
+  --td-brand-color-2: #dbe6ff;
+  --td-brand-color-3: #b9cfff;
+  --td-brand-color-4: #95b4ff;
+  --td-brand-color-5: #7398ff;
+  --td-brand-color-6: #5e86ff;
+  --td-brand-color-7: var(--color-primary);
+  --td-brand-color-8: #4766df;
+  --td-brand-color-9: #334fb7;
+  --td-brand-color-10: #243b8f;
+
+  --td-brand-color: var(--color-primary);
+  --td-brand-color-hover: #4766df;
+  --td-brand-color-active: #3c5bcd;
+  --td-brand-color-focus: #dbe6ff;
+  --td-brand-color-disabled: #b9cfff;
+  --td-brand-color-light: #eef3ff;
+  --td-brand-color-light-hover: #dbe6ff;
+}
+
+/* Dark 下也统一为同一套品牌色，避免按钮色系飘回默认蓝 */
+:root.dark,
+:root[theme-mode='dark'] {
+  --td-brand-color-1: #0f1836;
+  --td-brand-color-2: #13204a;
+  --td-brand-color-3: #182a66;
+  --td-brand-color-4: #1c3485;
+  --td-brand-color-5: #2140a3;
+  --td-brand-color-6: #2d52d6;
+  --td-brand-color-7: var(--color-primary);
+  --td-brand-color-8: #7398ff;
+  --td-brand-color-9: #b9cfff;
+  --td-brand-color-10: #dbe6ff;
+
+  --td-brand-color: var(--color-primary);
+  --td-brand-color-hover: #7398ff;
+  --td-brand-color-active: #4766df;
+  --td-brand-color-focus: #182a66;
+  --td-brand-color-disabled: #1c3485;
+  --td-brand-color-light: #13204a;
+  --td-brand-color-light-hover: #182a66;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  background-image: var(--app-bg-gradient);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* tray_panel：必须把页面背景变成透明，否则会盖住原生毛玻璃（也会出现底部那块“实色区域”） */
+html.is-tray-panel,
+html.is-tray-panel body,
+html.is-tray-panel #app {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html.is-tray-panel ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* tray_panel 专用：完全放弃原生 Vibrancy，改用纯 CSS 控制，确保面板内容清晰可见 */
+html.is-tray-panel[data-theme='dark'] {
+  --glass-surface-bg: rgba(20, 20, 25, 0.96);
+  --glass-root: rgba(20, 20, 25, 0.5);
+  --glass-surface-bg-strong: rgba(20, 20, 25, 0.985);
+  --tray-panel-card-bg: rgba(255, 255, 255, 0.08);
+}
+
+html.is-tray-panel[data-theme='light'] {
+  --glass-surface-bg: rgba(250, 250, 253, 0.96);
+  --glass-root: rgba(250, 250, 253, 0.5);
+  --glass-surface-bg-strong: rgba(250, 250, 253, 0.985);
+  --tray-panel-card-bg: rgba(0, 0, 0, 0.05);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-scrollbar-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-scrollbar-thumb-hover);
+}
+
+.gantt-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background-color: transparent;
+}
+
+.gantt-toolbar {
+  height: 60px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--glass-border);
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  background-color: var(--glass-surface-bg);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur))
+    saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+.gantt-toolbar h2 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--color-text);
+}
+
+.gantt-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.gantt-sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  border-right: 1px solid var(--glass-border);
+  background: var(--glass-surface-bg);
+  display: flex;
+  flex-direction: column;
+  z-index: 2;
+  box-shadow: 6px 0 22px rgba(0, 0, 0, 0.14);
+  -webkit-backdrop-filter: blur(var(--glass-blur))
+    saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+/* Glass specular + subtle noise to feel closer to macOS vibrancy */
+.gantt-toolbar,
+.gantt-sidebar,
+.header-container,
+.sidebar-header,
+:root .t-dialog__content,
+:root .t-popup__content {
+  position: relative;
+  overflow: hidden;
+}
+
+.gantt-toolbar::before,
+.gantt-sidebar::before,
+.header-container::before,
+.sidebar-header::before,
+:root .t-dialog__content::before,
+:root .t-popup__content::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--glass-specular),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
+      rgba(0, 0, 0, 0.012) 2px,
+      rgba(0, 0, 0, 0.012) 3px
+    );
+  opacity: 0.75;
+  mix-blend-mode: overlay;
+}
+
+.gantt-toolbar::after,
+.gantt-sidebar::after,
+.header-container::after,
+.sidebar-header::after,
+:root .t-dialog__content::after,
+:root .t-popup__content::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 var(--glass-inner-highlight);
+  opacity: 0.9;
+}
+
+/* TDesign overlays: dialog / popup use glass surface */
+:root .t-dialog,
+:root .t-popup__content {
+  -webkit-backdrop-filter: blur(var(--glass-blur))
+    saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+:root .t-dialog__content,
+:root .t-dialog,
+:root .t-popup__content {
+  background: var(--glass-surface-bg-strong) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-shadow) !important;
+}
+
+/* 外层 popup 容器保持透明，避免与 content 的边框/阴影叠加成“双层” */
+:root .t-popup {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Tooltip 默认会给 content 一层 inset 边框，玻璃模式下会叠加成双框，这里关闭掉 */
+:root .t-tooltip .t-popup__content {
+  border: 0 !important;
+}
+:root .t-tooltip--default .t-popup__content {
+  box-shadow: none !important;
+}
+
+/* 箭头背景与玻璃 content 同步，避免出现“箭头一块、内容一块”的割裂感 */
+:root .t-popup__arrow::before {
+  background: var(--glass-surface-bg-strong) !important;
+}
+
+/* 关键：t-dialog__ctx 是全屏容器，只能保持透明，否则会“盖住”页面内容 */
+:root .t-dialog__ctx {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* 去掉所有弹出层蒙层（mask/overlay） */
+:root .t-dialog__mask,
+:root .t-drawer__mask,
+:root .t-image-viewer__modal,
+:root .t-guide__overlay {
+  display: none !important;
+}
+
+.gantt-main {
+  flex: 1;
+  overflow: scroll; /* Allow both scroll */
+  position: relative;
+  background-color: var(--color-bg);
+}
+
+/* Scroll synchronization helper classes */
+.timeline-wrapper {
+  white-space: nowrap;
+  position: relative;
+  min-height: 100%;
+}
